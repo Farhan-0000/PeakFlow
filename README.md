@@ -26,13 +26,13 @@ graph TD
     API <-->|2. Transaction: Insert Order + Outbox Event| DB[(PostgreSQL)]
     
     API -.->|3. Poll Outbox Relay| DB
-    API -->|4. Publish Event| Kafka[Kafka (orders.created)]
+    API -->|4. Publish Event| Kafka["Kafka (orders.created)"]
     
     Kafka -->|5. Consume Event| Worker[Go Worker Service]
     Worker <-->|6. Update Status| DB
     
-    Worker -.->|Failure < 3 attempts| RetryTopic[Kafka (orders.retry)]
-    Worker -.->|Failure >= 3 attempts| DLQTopic[Kafka (orders.dlq)]
+    Worker -.->|Failure < 3 attempts| RetryTopic["Kafka (orders.retry)"]
+    Worker -.->|Failure >= 3 attempts| DLQTopic["Kafka (orders.dlq)"]
 ```
 
 ---
