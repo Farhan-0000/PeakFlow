@@ -1,0 +1,18 @@
+# Binaries
+/bin/
+
+# Environment variables
+.env
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+*.exe
+*.dll
+*.so
+*.dylib
