@@ -105,16 +105,40 @@ If the worker crashes mid-processing, Kafka's consumer group offset is not commi
 ## 7. Local Setup & Execution
 
 ### Prerequisites
-- Docker Desktop
-- Go 1.26 (optional, needed only if running outside docker)
+- Git
+- Docker & Docker Compose
+- `make` (optional, for running convenience commands)
 
-### Running the System
+### 1. Clone the Repository
 ```bash
-# Start all services, databases, and brokers
-docker compose up -d --build
+git clone https://github.com/Farhan-0000/PeakFlow.git
+cd PeakFlow
+```
 
-# Apply database migrations
+### 2. Configure Environment Variables
+Copy the example environment file:
+```bash
+cp .env.example .env
+```
+*(The default values in `.env.example` are pre-configured to work perfectly with the local Docker Compose setup).*
+
+### 3. Start Infrastructure and Services
+This starts the Go API, Go Worker, PostgreSQL, Redis, and Kafka in the background.
+```bash
+docker compose up -d --build
+```
+
+### 4. Wait for Services and Apply Migrations
+Ensure the database is ready, then run the database schema migrations.
+```bash
+# This creates the schema, the outbox, and seeds the test products
 docker compose exec api migrate -path /app/migrations -database "postgres://postgres:postgres@db:5432/peakflow?sslmode=disable" up
+```
+
+### 5. Verify Health (Optional)
+Check that the API is up and running.
+```bash
+curl -i http://localhost:8080/health
 ```
 
 ---
